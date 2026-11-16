@@ -28,14 +28,14 @@ html {
     display: inline-block;
 }
 .fact1 {
-    background-color: #5858b8;
+    background-color: #ffffff;
     position: absolute;
     display: none; /* ensures that only the menu button, and not its content, is showing when the cursor is away from the button*/
     top: -50px;
-    left: -5px;
+    left: 3px;
     font-size: 10px;
     padding-left: 5px;
-    width: 100px;
+    width: 215px;
     border-radius: 7px;
 }
 .petris img:hover + .petris-fact .fact1 {
