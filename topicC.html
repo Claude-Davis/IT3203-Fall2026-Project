@@ -38,19 +38,24 @@
         </div>
 
         <h1>DNS Server Types</h1>
-        <p>intro/overview text</p>
+        <p>
+            There are two types of DNS servers: recursive and authoritative.
+            <br>
+            Having servers with different roles, and multiple of each type, is what helps the Internet to quickly load web pages to billions of users simultaneously.
+        </p>
 
         <!--section for recursive dns arch has its own class for future styling effects-->
         <div class="recursive-server">
             <h2>Recursive DNS</h2>
             <p>
                 Recursive DNS is the first step in locating an IP address.
-                When a user requests a site in a browser, a DNS lookup, or DNS request, is sent to a recursive DNS server.
+                <br><br>
+                When a user requests a site in a browser, a DNS lookup or DNS request, is sent to a recursive DNS server (also called a DNS resolver).
                 The server will respond with either the IP information or by querying another server to obtain the information.
-                Recursive DNS servers store information in their cache memory for quick access.
+                <br><br>
+                DNS resolvers store information in their cache memory for quick access.
                 The stored information are previous responses to DNS lookups.
-                The data is stored for a certain amount of time referred to as time to live (TTL).
-                The TTL is defined by the owner.
+                These responses are stored for a limited amount of time, referred to as time to live (TTL), which is set by the domain owner.
             </p>
         </div>
 
@@ -58,9 +63,12 @@
         <div class="authoritative-server">
             <h2>Authoritative DNS</h2>
             <p>
-                Authoritative DNS servers contain a database of public IP addresses and their domain names.
-                It stores the most up-to-date information compared to recursive servers. 
-                They respond to recursive servers’ requests if the recursive server does not have the needed information in its cache.
+                Authoritative DNS is, in a way, the second step of the DNS process.
+                <br><br>
+                The role of authoritative servers (also called nameservers) is to provide information to DNS resolvers upon request.
+                Nameservers contain a large database of public IP addresses and their domain names. 
+                <br><br>
+                Authoritative servers store the most up-to-date information compared to recursive servers and their data do not have a TTL.
             </p>
         </div>
 
@@ -68,7 +76,15 @@
         <div class="comparison">
             <h2>Recursive vs. Authoritative</h2>
             <p>
-                comparison text
+                Recursive and authoritative servers differ primarily in when they are queried and the amount of information each holds.
+                <br><br>
+                DNS resolvers are called first, but they store far less data then authoritative servers.
+                This enables searching them to be done relatively quickly.
+                The use of recursive servers also reduces traffic to nameservers by minimizing how many DNS requests are sent at a time.
+                <br><br>
+                Authoritative servers store larger amounts of information, so it takes longer to search them for the needed address. 
+                But, they store their information for an idefinite period and the stored is updated more often.
+
             </p>
         </div>
         <footer>

@@ -64,6 +64,14 @@ const questions = [  //array that stores all questions
             acceptedAnswers: ["domain name system over https", "dns over https", "domain name system over http", "dns over http"],
             explanation: "DoH is DNS over HTTPS. DNS lookups are wrapped in HTTPS connection and hidden by blending into normal, encrypted web traffic."
         }
+    },
+    {
+        question: "A DNS resolver is ___.",
+        answers: [
+            { text: "the user's request for a domain.", correct: false},
+            { text: "a server that stores domain names and addresses in a database.", correct: false},
+            { text: "a server that stores responses to DNS lookups in cache memory.", correct: true}
+        ]
     }
 ];
 
