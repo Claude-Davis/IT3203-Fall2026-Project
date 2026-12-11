@@ -5,7 +5,7 @@ const questions = [  //array that stores all questions
         question: "Who is the creator of the DNS?",
         answers: [
             { text: "Dr. Jon Postel", correct: false }, //Dr. Postel supervised Mockapetris during the develpment/designing of the DNS
-            { text: "Tim Berners-Lee 2", correct: false}, //creator of the WWW
+            { text: "Tim Berners-Lee", correct: false}, //creator of the WWW
             { text: "Paul Mockapetris", correct: true}
         ]
     },
@@ -70,6 +70,7 @@ const questions = [  //array that stores all questions
 const questionElement = document.getElementById("question"); //variable is assigned the tag with id=question on the html doc (<h3>)
 const answerButtons = document.getElementById("answer-buttons"); //variable is assigned answer-buttons id in html doc ("btn-grid" div class)
 const nextButton = document.getElementById("next-btn");  //variable assigned next-btn id (<button> tag in "hide" class)
+let scoreStatus = ""; //for the pass/fail display after quiz completion
 
 //normalize() converts all text input to lowercase and trims/removes spaces
 function normalize(text){
@@ -254,10 +255,17 @@ nextButton.addEventListener("click", () => {
 //displays user's score
 function showScore() {
     resetState();
-    questionElement.innerText = `Your Score is ${score}/${questions.length}`;
+    const scorePercent = Math.round( ((score/questions.length) * 100) );  //calculate exact score as decimal, use Math.round function to convert the score into a percentage
+    if (scorePercent >= 70) {
+        scoreStatus = "Pass";
+    }
+    else {
+        scoreStatus = "Fail";
+    }
+    questionElement.innerText = `Your Score is ${score}/${questions.length} : (${scoreStatus})`;
     nextButton.innerText = "Try Again"; //the text of the next button is changed to say "Try Again"
             //feature option: ask 'Try Again?' if user clicks 'no'-ending message, if user clicks 'yes'-positive message and restart
-    nextButton.classList.remove("hide");  //next button, now "try again", is displayed 
+    nextButton.classList.remove("hide");  //next button, now "try again", is displayed
     nextButton.onclick = () => location.reload();  //reloads the page if the "Try Again" button is clicked
 }
 
