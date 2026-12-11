@@ -72,20 +72,50 @@ const answerButtons = document.getElementById("answer-buttons"); //variable is a
 const nextButton = document.getElementById("next-btn");  //variable assigned next-btn id (<button> tag in "hide" class)
 let scoreStatus = ""; //for the pass/fail display after quiz completion
 
+//timer variables
+const timeLimit = 600; //time in seconds (10mins)
+const timerElement = document.getElementById("timer");
+let timeRemaining = timeLimit;
+let timerId = null;
+
+function updateTimerDisplay() {
+    timerElement.inertText = `Time left: ${timeRemaining}s`;
+}
+function startTimer() {
+    stopTimer();
+    timeRemaining = timeLimit;
+    updateTimerDisplay();
+    timerId = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeLimit<=0) {
+            stopTimer();
+            timeout();
+        }
+    }, 1000); //sets the delay between ticks in milliseconds
+}
+function stopTimer() {
+    clearInterval(timerId);
+    timerId = null;
+}
+
+
+
+
 //normalize() converts all text input to lowercase and trims/removes spaces
 function normalize(text){
-    return text.toLowerCase().replace(/[^a-z\s]/g, "").replace(/\s+/g, " ").trim();  
+    return text.toLowerCase().replace(/[^a-z\s]/g, "").replace(/\s+/g, " ").trim();
 }
 //toggleAnswer() highlights/removes highlight for responses that are clicked/selected
 function toggleAnswer(e) {
     e.target.classList.toggle("selected");
 }
 //hasPhrase() searches input for inclusion of a particular phrase
-function hasPhrase(input, phrase) {  
+function hasPhrase(input, phrase) {
     return `${normalize(input)}`.includes(`${normalize(phrase)}`);
 }
 
-let currentQuestionIndex = 0; //initiates variable that will track what question the user is on 
+let currentQuestionIndex = 0; //initiates variable that will track what question the user is on
 let score = 0;  //initiates variable to track score (increases only for correct answers)
 
 //initial start to quiz
@@ -93,6 +123,7 @@ function startQuiz() {
     currentQuestionIndex = 0;
     score = 0;
     nextButton.innerText = "Next";
+    startTimer();
     showQuestion();
 }
 
@@ -232,7 +263,7 @@ function selectAnswer(e) {
     //nextButton.classList.remove("hide");//
 
     const openResponse = questions[currentQuestionIndex].openResponse;  //the current question's openResponse property, if applicable, is stored to openResponse variable
-    if (isCorrect && openResponse) {  //verifies if the uuser selected the correct answer and the question has an openResponse property
+    if (isCorrect && openResponse) {  //verifies if the user selected the correct answer and the question has an openResponse property
         showOpenResponse(openResponse);   //calls the showOpenResponse() function
     }
     else {
@@ -252,8 +283,15 @@ nextButton.addEventListener("click", () => {
     }
 })
 
+// ends the quiz if the user runs out of time
+function timeout() {
+    currentQuestionIndex = questions.length;
+    showScore();
+}
+
 //displays user's score
 function showScore() {
+    stopTimer(); 
     resetState();
     const scorePercent = Math.round( ((score/questions.length) * 100) );  //calculate exact score as decimal, use Math.round function to convert the score into a percentage
     if (scorePercent >= 70) {
@@ -262,7 +300,7 @@ function showScore() {
     else {
         scoreStatus = "Fail";
     }
-    questionElement.innerText = `Your Score is ${score}/${questions.length} : (${scoreStatus})`;
+    questionElement.innerText = `Your Score is ${score}/${questions.length} : (${scoreStatus})\n\nTime Remaining- ${timeRemaining}s`;
     nextButton.innerText = "Try Again"; //the text of the next button is changed to say "Try Again"
             //feature option: ask 'Try Again?' if user clicks 'no'-ending message, if user clicks 'yes'-positive message and restart
     nextButton.classList.remove("hide");  //next button, now "try again", is displayed
