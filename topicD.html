@@ -38,31 +38,56 @@
         </div>
         
         <h1>Privacy and DNS</h1>
-
+        <p>
+            The Domain Name System is an essential part of the Internet and is used by billions of people daily.
+            <br>
+            Unfortunately, it was created at a time where online privacy was not a major concern so it's safeguards against this issue are weak. 
+            However, as DNS has continued to be developed, new methods have been introduced to better protect users' privacy.
+        </p>
         <div class="privacy-risks">
             <h2>Privacy Risks</h2>
             <p>
-                The process of the DNS opens clients and servers to some level of cybersecurity risk.
-                The primary issue being that anyone able to view DNS traffic can also see the IP address of the client, the queried server, and the queried domain name.
+                When a user sends a DNS lookup, it is sent in clear text that can viewed even by passive eavesdroppers. 
+                These queries reveal the requested information as well as the identity of the user.
+                <br><br>
+                DNS lookups are handled by recursive servers.
+                Some Internet Service Providers (ISPs) log queries to the server and may share the information with third-parties.
+
             </p>
         </div>
 
         <div class="privacy-protection">
-            <h2>Privacy Protection</h2>
+            <h2>Privacy Protection: Overview</h2>
             <p>
-                In light of the aforementioned risks, measures have been taken to reduce these risks to users’ privacy.
-                Some methods of encryption include DNS over TLS, DNS over QUIC, and DNS over HTTPS.
-                DNS over TLS allows the client and DNS server to communicate using a shared session key.
-                The key encrypts all transactions between the machines.
-                This encryption methods also allows for authentication of the server’s name.
-                DNS over QUIC is similar to DNS over TLS, but it is noted to provide more efficient packet-loss recovery and removes the issue of head-of-line blocking.
-                Another method of privacy protection is the Oblivious DNS over HTTPS.
-                This method prevents any single DNS server from knowing both the client’s IP address and the DNS query content simultaneously.
-                Other methods of encryption include DNS Query Name Minimization and DNSCrypt.
+                //
             </p>
         </div>
 
-        <h2>DoT</h2>
+        <div class="dot">
+            <h2>DNS over Transport Layer Security</h2>
+            <p>
+                The standardized use of Transport Layer Security (TLS) to provide privacy for DNS started in 2016.
+                The standard is referred to as DNS over TLS (DoT).
+                The method encrypts DNS requests and responses by sending them over TLS channels via port 853.
+                <br><br>
+                A part of DoT is the TLS handshake, when server identity is verified and private keys are created for the server and client to transmit information.
+            </p>
+        </div>
+        <div class="doh">
+            <h2>DNS Over HTTPS</h2>
+            <p>
+                One method, standardized in 2018, is the DNS over HTTPS (DoH) standard.
+                DoH is a standard for sending queries and receiving responses over HTTPS through port 443.
+                Each query-response pair is encrypted inside standard HTTPS traffic with intent to prevent on-path interference and eavesdropping.
+                The DoH standard also requires server authentication, ensuring that clients communicate with the intended resolver.
+                <br><br>
+                DoH is similar in its approach to DoT.
+                However, it differs in its use of port 443 to transport DNS and its method of mapping each query-response pair into an HTTP exchange before it is carried over TLS.
+                Because DoH shares port 443 with common web traffic, it can bypass more firewalls than DoT.
+            </p>
+        </div>
+        <div class=""></div>
+
 
 
         <footer>
