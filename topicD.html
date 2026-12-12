@@ -64,19 +64,20 @@
         </div>
 
         <div class="dot">
-            <h2>DNS over Transport Layer Security</h2>
+            <h2>DNS Over Transport Layer Security</h2>
             <p>
-                The standardized use of Transport Layer Security (TLS) to provide privacy for DNS started in 2016.
+                The standardized use of Transport Layer Security (TLS) to provide privacy for DNS started in 2016 with RFC 7858.
                 The standard is referred to as DNS over TLS (DoT).
                 The method encrypts DNS requests and responses by sending them over TLS channels via port 853.
                 <br><br>
+                DoT prevents on-path tampering and eavesdropping.
                 A part of DoT is the TLS handshake, when server identity is verified and private keys are created for the server and client to transmit information.
             </p>
         </div>
         <div class="doh">
             <h2>DNS Over HTTPS</h2>
             <p>
-                One method, standardized in 2018, is the DNS over HTTPS (DoH) standard.
+                One method, standardized in 2018 in RFC 8484, is the DNS over HTTPS (DoH) standard.
                 DoH is a standard for sending queries and receiving responses over HTTPS through port 443.
                 Each query-response pair is encrypted inside standard HTTPS traffic with intent to prevent on-path interference and eavesdropping.
                 The DoH standard also requires server authentication, ensuring that clients communicate with the intended resolver.
@@ -86,7 +87,17 @@
                 Because DoH shares port 443 with common web traffic, it can bypass more firewalls than DoT.
             </p>
         </div>
-        <div class=""></div>
+        <div class="doq">
+            <h2>DNS Over QUIC</h2>
+            <p>
+                DNS over QUIC (DoQ) was standardized in 2022 in RFC 9250 as another encryption method to protect the privacy of clients.
+                DoQ mapping provides the same privacy protection as DoT, but it is unique in its use of the QUIC protocol instead of TCP or HTTPS.
+                <br>
+                <br>
+                The DoQ standard is similar in its privacy properties to DoT.
+                It improves on the DoT method, however, by preventing head-of-line blocking, offering wider compatibilty, and providing more efficient packet-loss recovery.
+            </p>
+        </div>
 
 
 
