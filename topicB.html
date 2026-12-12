@@ -39,15 +39,37 @@
         
         <h1>How DNS Works</h1>
         <p>
-            The DNS process is initiated by a client’s request through the web browser.
-            The client’s request, DNS lookup, first prompts the server to search its cache for the requested information.
-            If the data is not there, the server sends the requests to other servers until the associated IP address is located.
-            Once the address is located, the files are sent to the client machine.
+            The Domain Name System (DNS) is the process that enables Internet users to search for and load online sites.
+            It uses domain names to search DNS servers for the associated IP address and sends the requested files to the client for the browser to run.
         </p>
+        <div class="dns-process">
+            <h2>Overview of the DNS Process</h2>
+            <p>
+                DNS, explained simply, takes a request from a client, searches for the requested domain name's IP address in servers, and returns the identified address to the client for the browser to retrieve the site pages.
+                <br><br>
+                A client is the device that is connected to the Internet.
+                When the client's user makes an online search or clicks a link, this triggers a DNS request.
+                The DNS request, also called a DNS lookup, requests domain information from a nearby server called a DNS resolver.
+                The resolver takes the given, human-readable name and searches for the associated IP address, which is better understood by computers.
+                If the resolver has the requested address, it sends it to the client as a DNS response. 
+                Otherwise, the request is sent out to other servers until the correct IP address is identified and returned.
+                Once received by the client, it's browser application queries the web server for the related site pages.
+            </p>
+        </div>
 
-        <h2 id="dns-types">Authoritative and Recursive DNS</h2>
-        <p>text</p>
-
+        <div class="dns-types">
+            <h2>Recursive and Authoritative DNS</h2>
+            <p>
+                The first part of the DNS process is called recursive DNS.
+                This process searches the DNS resolver, also called recursive server, for the requested IP address.
+                Resolvers store DNS responses in their cache memory. 
+                If the needed information is not in the server's cache, then the request is sent to other resolvers and, if necessary, is eventually sent to a nameserver.
+                <br><br>
+                A nameserver, or authritative server, is used during the authoritative DNS process.
+                Nameservers store public information in databases and respond to DNS requests if the previos recursive servers did not have the needed IP address.
+            </p>
+        </div>
+        
 
 
         <footer>
