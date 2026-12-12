@@ -41,27 +41,55 @@
 
         
             <h2>1. RFCs</h2>
-            <p>overview text</p>
+            <p>
+                RFC is the abbreviation for Request for Comment. This is a technical document that is used to describe Internet standards.
+                RFCs are important to this site as they are frequently referenced when discussing aspects of the Domain Name System.
+                <br><br>
+                There are a large number of RFCs that have been written to define DNS, describe security and privacy issues with DNS, define solutions to DNS's privacy issues, and describe recursive and authoritative DNS.
+            </p>
             <p><a href="topicA.html#rfcs">refer to RFCs section</a></p>
         
         
             <h2>2. BIND and DNS</h2>
-            <p>overview text</p>
+            <p>
+                An early implementation of DNS is called BIND.
+                BIND is a software package developed to implement a DNS server.
+                This package was developed by a group of graduate students from the University of Southern California's Information Sciences Institute.
+            </p>
             <p><a href="topicA.html#bind">refer to section about BIND</a></p>
         
         
             <h2>3. Recursive and Authoritative DNS</h2>
-            <p>overview text</p>
+            <p>
+                Authoritative and recursive DNS refer to two parts of the DNS process.
+                Recursive DNS is the initial process where nearby servers are checked for a particular IP address. 
+                If these servers do not contain the needed information, larger (information-wise) servers are queried as well.
+                <br><br>
+                Authoritative DNS starts when the initial servers have to query other servers, called nameservers, to find the requested address.
+            </p>
             <p><a href="topicB.html#dns-types">refer to section about DNS types</a></p>
         
         
             <h2>4. DNS Encryption</h2>
-            <p>overview text</p>
+            <p>
+                DNS itself is not a well-secured or private system.
+                Positively however, more protocols have been developed over the years to combat this issue and support more private Internet use.
+                <br><br>
+                Some examples of such protocols include:
+                <ul style="padding-left: 85px;">
+                    <li>DNS over TLS (DoT)</li>
+                    <li>DNS over HTTPS (DoH)</li>
+                    <li>DNS over QUIC (DoQ)</li>
+                </ul>
+            </p>
             <p><a href="topicD.html">refer to section about DNS encryption</a></p>
         
         
-            <h2>5. Concept 5</h2>
-            <p></p>
+            <h2>5. Locating IP Addresses vs Locating Web Pages</h2>
+            <p>
+                DNS translates human-readable domain names and returns the associated IP addresses to the client.
+                When the address is received, the client's browser can then query the web server to obtain the related files and load the web pages.
+            </p>
         
         
             <h2>6. Concept 6</h2>
