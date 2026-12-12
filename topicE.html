@@ -59,24 +59,28 @@
         </p>
 
         <h2>Significant Changes</h2>
-
-        <h2>Recursive and Authoritative DNS</h2>
         <p>
-            There are two (2) types of DNS servers: recusive and authoritative.
-            The primary purpose of having two DNS servers is to scale DNS processes and reduce the time it takes for users to receive the information they request.
-            <br>
-            <br>
-            Recursive servers handle inqueries originating from end-user devices. 
-            The server first searches the local cache memory for a response and if none is found it queries an authoritative server.
-            Authoritatve servers respond to queries from recursive servers with IP information.
-            <br>
-            <br>
-            
+            The most significant changes in DNS have been increased privacy and increased speeds.
+            <br><br>
+            Protocols such as DoT and DoH have been developed to encrypt DNS requests and responses.
+            These protocols also authenticate servers to ensure direct communication between clients and the intended server.
+            <br><br>
+            The development of DNS's recursive and authritative processes has also reduced the time it takes for clients to recieve responses.
+            This has been done by better managing traffic to servers.
         </p>
 
-        <h2>Developments in Encrypted DNS</h2>
+        <h2>Privacy in DNS</h2>
         <p>
+            A notable issue of DNS is that requests and responses are sent in clear text that are easily viewed even if not intentionally sought.
+            To resolve this, protocols such as DNS over HTTPS and DNS over QUIC ensure that request and response pairs are encrypted and that servers are verified prior to transmission.
+        </p>
 
+        <h2>DNS Process</h2>
+        <p>
+            The initial process of DNS is recursive DNS, which sends requests to servers that use cache memory to first search for the requested information.
+            These initial servers do not always have the needed address, but if they do, then the client receives the address very quickly.
+            If these servers do not have the needed information, they can query other servers. 
+            This prevents high traffic to just a few servers and speeds up the response time.
         </p>
         
 
