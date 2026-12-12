@@ -53,6 +53,14 @@ const questions = [  //array that stores all questions
         ]
     },
     {
+        question: "Which TCP port do DoQ and DoT use?",
+        answers: [
+            { text: "TCP port 53", correct: false},
+            { text: "TCP port 443", correct: false},
+            { text: "TCP port 853", correct: true}
+        ]
+    },
+    {
         question: "Which of the following is a method of DNS encryption?",
         answers: [
             { text: "Symmetric Encryption", correct: false }, //this is a general type of encryption, not a specific method
@@ -71,6 +79,14 @@ const questions = [  //array that stores all questions
             { text: "the user's request for a domain.", correct: false},
             { text: "a server that stores domain names and addresses in a database.", correct: false},
             { text: "a server that stores responses to DNS lookups in cache memory.", correct: true}
+        ]
+    },
+    {
+        question: "Which of the following a method to protect DNS privacy?",
+        answers: [
+            { text: "DNS over TLS", correct: true},
+            { text: "DNS over UDP", correct: false},
+            { text: "DNS over TCP", correct: false}
         ]
     }
 ];
